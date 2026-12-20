@@ -2,11 +2,11 @@
 	import { page } from '$app/state';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
-	import InvoiceModal from '#lib/components/modals/InvoiceModal.svelte';
-	import PurchaseOrderModal from '#lib/components/modals/PurchaseOrderModal.svelte';
+	import OrderModal from '#lib/components/modals/OrderModal.svelte';
 	import ItemModal from '#lib/components/modals/ItemModal.svelte';
 	import JournalEntryModal from '#lib/components/modals/JournalEntryModal.svelte';
 	import { modal } from '#lib/stores/modal.svelte.js';
+	import { orderForms } from '#lib/data/lookups.js';
 
 	let { children } = $props();
 	let open = $state(true);
@@ -24,8 +24,9 @@
 	</div>
 </div>
 
-{#if modal.open === 'invoice'}<InvoiceModal />{/if}
-{#if modal.open === 'purchaseOrder'}<PurchaseOrderModal />{/if}
+{#if modal.open === 'invoice' || modal.open === 'purchaseOrder'}
+	{#key modal.open}<OrderModal {...orderForms[modal.open]} />{/key}
+{/if}
 {#if modal.open === 'item'}<ItemModal />{/if}
 {#if modal.open === 'journal'}<JournalEntryModal />{/if}
 

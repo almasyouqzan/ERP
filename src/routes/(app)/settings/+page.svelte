@@ -1,5 +1,6 @@
 <script>
 	import { sections, fields, organization } from '#lib/data/settings.js';
+	import { card } from '#lib/forms.js';
 
 	let active = $state(sections[0]);
 	let form = $state({ ...organization });
@@ -10,8 +11,6 @@
 		// Temporary: save to Supabase later
 		saved = true;
 	}
-
-	const card = 'rounded-xl border border-slate-200 bg-white p-4';
 </script>
 
 <svelte:head><title>Settings | ERP Suite</title></svelte:head>

@@ -19,7 +19,7 @@
 
 <aside class="w-44 shrink-0 bg-[#112b5c] p-2 text-blue-100 {open ? 'block' : 'hidden'}">
 	<p class="flex items-center gap-2 px-3 py-3 font-bold text-white">
-		<span class="text-xl text-[#f47721]">⬡</span> XXX ERP
+		<span class="text-xl text-[#f47721]">⬡</span> ERP SUITE
 	</p>
 	<nav class="space-y-1 text-xs">
 		{#each links as [label, href]}

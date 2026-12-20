@@ -1,11 +1,11 @@
 <script>
 	import FormModal from '../FormModal.svelte';
 	import Field from '../Field.svelte';
-	import { input, fmt } from '#lib/forms.js';
+	import { input, fmt, today } from '#lib/forms.js';
 	import { accounts, nextNumbers } from '#lib/data/lookups.js';
 	import { notify } from '#lib/stores/modal.svelte.js';
 
-	let form = $state({ date: new Date().toISOString().slice(0, 10), description: '' });
+	let form = $state({ date: today(), description: '' });
 	let lines = $state([
 		{ account: '', debit: 0, credit: 0 },
 		{ account: '', debit: 0, credit: 0 }
